@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191814">
+  <title>Архив Leisure Club</title>
+  <meta name="description" content="Инструкции, подсказки и ответы к головоломкам Leisure Club.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-script">Leisure Club</span><span class="brand-note">архив головоломок</span></div>
+    <button class="text-button hidden" id="changeFile">Другое дело</button>
+  </header>
+
+  <main>
+    <section class="entry" id="entry">
+      <p class="eyebrow">Закрытый каталог клуба</p>
+      <h1>Найдём ваше дело</h1>
+      <p class="lede">Введите трёхзначный номер после <span class="mono">//file</span> на карточке.</p>
+      <form id="lookup" novalidate>
+        <label for="fileNumber">Номер дела</label>
+        <div class="file-input"><span>//file</span><input id="fileNumber" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="301" aria-describedby="lookupError"></div>
+        <button type="submit">Открыть архив</button>
+        <p class="error" id="lookupError" role="alert"></p>
+      </form>
+      <div class="catalog-note"><span>В каталоге</span><b>001—050 · 101—115 · 202—225 · 301—324</b></div>
+    </section>
+
+    <section class="case hidden" id="caseFile" aria-live="polite">
+      <div class="case-head">
+        <div><p class="eyebrow" id="caseType"></p><h1>Дело <span class="mono" id="caseNumber"></span></h1></div>
+        <div class="stamp">НАЙДЕНО</div>
+      </div>
+      <div class="meta"><span id="difficulty"></span><span>Решение проверено</span></div>
+      <div class="case-layout">
+        <article class="instructions">
+          <p class="section-label">Инструкция</p>
+          <h2 id="instructionTitle"></h2>
+          <div id="instructionBody"></div>
+          <details><summary>Нужна подсказка?</summary><p id="hint"></p></details>
+        </article>
+        <article class="answer-card">
+          <div class="answer-title"><div><p class="section-label">Архивная копия</p><h2>Ответ</h2></div><span class="sealed">запечатано</span></div>
+          <div class="answer-stage locked" id="answerStage"><div id="answerGrid"></div><div class="veil"><p>Открывайте, когда будете готовы свериться.</p><button id="reveal">Рассекретить ответ</button></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>THE LEISURE CLUB</span><span>Не спешите. Это часть удовольствия.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
