@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "English 111 Vivace BT";
+  src: url("assets/english-111-vivace-bt.ttf") format("truetype");
+  font-display: swap;
+}
+body { background-color: #f7f2ee; }
+.brand-the, .brand-script, .entry h1, .section-head h1, .case h1 {
+  font-family: "English 111 Vivace BT", cursive;
+  line-height: .95;
+}
+.brand { position: relative; grid-template-columns: auto; padding-right: 48px; }
+.brand::after {
+  content: ""; position: absolute; right: 0; bottom: 2px;
+  width: 40px; height: 44px; background: url("assets/bow.svg") center / contain no-repeat;
+}
+.brand-note { display: none; }
+.entry { min-height: 0; padding-block: clamp(52px, 9vw, 120px); }
+.entry-mark { font-size: 0; width: 76px; height: 80px; opacity: .65; background: url("assets/bow.svg") center / contain no-repeat; right: 8px; bottom: 8px; pointer-events: none; }
+.tabs { gap: 4px; border: 1px solid var(--line); border-radius: 22px; padding: 3px; height: auto; }
+.tab { border: 0; border-radius: 18px; min-height: 38px; }
+.lookup-folder, .answer-stage { border-radius: 20px; }
+.folder-tab { border-radius: 14px 14px 0 0; left: 16px; }
+.file-input, form > button, .primary-link, .veil button, .series-link { border-radius: 12px; }
+.file-input:focus-within, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.file-input input { min-width: 0; }
+.collection-grid { gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); border: 0; }
+.collection-item, .collection-item.wide { grid-column: auto; border: 1px solid var(--line); border-radius: 20px; }
+.collection-item h2, .instructions h2, .answer-title h2, .guide-list article > span { font-family: SpecialElite, monospace; font-size: 1.3rem; line-height: 1.3; }
+.series-link { padding: 12px; border: 1px solid; text-align: center; }
+.series-link:hover { background: var(--soft); color: var(--ink); }
+.case-head .mono { display: block; font-size: clamp(1.4rem,4vw,2.8rem); }
+@media (max-width: 600px) {
+  .collection-grid { grid-template-columns: 1fr; }
+  .entry h1, .section-head h1 { font-size: clamp(3rem, 14vw, 4.7rem); }
+  .tab { padding-inline: 5px; }
+  .entry-mark { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color .22s ease, color .22s ease, transform .22s ease; }
+  button:active { transform: translateY(2px); }
+}

@@ -11,8 +11,31 @@ function showTab(name){caseFile.classList.add('hidden');document.querySelectorAl
 document.querySelectorAll('[data-tab]').forEach(control=>control.addEventListener('click',e=>{e.preventDefault();showTab(control.dataset.tab)}));
 document.querySelectorAll('.series-link').forEach(control=>control.addEventListener('click',()=>{showTab('search');input.value=control.dataset.series;input.focus()}));
 
-fetch('data.json').then(r=>r.json()).then(data=>{cards=data.cards;const hash=location.hash.slice(1).replace(/\D/g,'');if(hash)openCase(hash)}).catch(()=>error.textContent='Архив временно недоступен.');
-$('#lookup').addEventListener('submit',e=>{e.preventDefault();openCase(input.value)});
+const archive = fetch(new URL('data.json', document.baseURI))
+  .then(response => {
+    if (!response.ok) throw new Error('Archive unavailable');
+    return response.json();
+  })
+  .then(data => { cards = data.cards; return true; })
+  .catch(() => false);
+
+archive.then(ready => {
+  const code = location.hash.slice(1);
+  if (ready && /^\d{1,3}$/.test(code)) openCase(code);
+});
+
+$('#lookup').addEventListener('submit', async event => {
+  event.preventDefault();
+  const number = input.value.trim();
+  if (!number) {
+    error.textContent = 'Введите номер с карточки.';
+    input.focus();
+    return;
+  }
+  error.textContent = 'Открываю архив…';
+  if (await archive) openCase(number);
+  else error.textContent = 'Не удалось загрузить архив. Обновите страницу и попробуйте ещё раз.';
+});
 input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,3);error.textContent=''});
 $('#changeFile').addEventListener('click',()=>{showTab('search');input.focus()});
 $('#reveal').addEventListener('click',()=>{$('#answerStage').classList.remove('locked');$('.sealed').textContent='рассекречено'});
