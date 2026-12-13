@@ -4,18 +4,17 @@
   font-display: swap;
 }
 body { background-color: #f7f2ee; }
+.masthead .brand { display: block; padding: 0; }
+.masthead .brand::after, .entry .entry-mark { display: none; }
+.brand img { display: block; width: clamp(140px, 24vw, 215px); height: auto; }
+.tabs a { display: grid; place-items: center; text-decoration: none; }
 .brand-the, .brand-script, .entry h1, .section-head h1, .case h1 {
   font-family: "English 111 Vivace BT", cursive;
   line-height: .95;
 }
 .brand { position: relative; grid-template-columns: auto; padding-right: 48px; }
-.brand::after {
-  content: ""; position: absolute; right: 0; bottom: 2px;
-  width: 40px; height: 44px; background: url("assets/bow.svg") center / contain no-repeat;
-}
 .brand-note { display: none; }
 .entry { min-height: 0; padding-block: clamp(52px, 9vw, 120px); }
-.entry-mark { font-size: 0; width: 76px; height: 80px; opacity: .65; background: url("assets/bow.svg") center / contain no-repeat; right: 8px; bottom: 8px; pointer-events: none; }
 .tabs { gap: 4px; border: 1px solid var(--line); border-radius: 22px; padding: 3px; height: auto; }
 .tab { border: 0; border-radius: 18px; min-height: 38px; }
 .lookup-folder, .answer-stage { border-radius: 20px; }

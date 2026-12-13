@@ -7,9 +7,31 @@ const TYPES={
 let cards={};
 const $=s=>document.querySelector(s),entry=$('#entry'),caseFile=$('#caseFile'),input=$('#fileNumber'),error=$('#lookupError');
 
-function showTab(name){caseFile.classList.add('hidden');document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===name));document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab===name));$('#changeFile').classList.add('hidden');history.replaceState(null,'',location.pathname);scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-tab]').forEach(control=>control.addEventListener('click',e=>{e.preventDefault();showTab(control.dataset.tab)}));
-document.querySelectorAll('.series-link').forEach(control=>control.addEventListener('click',()=>{showTab('search');input.value=control.dataset.series;input.focus()}));
+function showTab(name) {
+  caseFile.classList.add('hidden');
+  document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('active', panel.dataset.panel === name));
+  document.querySelectorAll('.tab').forEach(tab => {
+    const active = tab.dataset.tab === name;
+    tab.classList.toggle('active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
+  $('#changeFile').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+function navigateTo(name) {
+  if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
+  showTab(name);
+}
+document.querySelectorAll('button[data-tab]').forEach(button =>
+  button.addEventListener('click', () => navigateTo(button.dataset.tab))
+);
+document.querySelectorAll('.series-link').forEach(control => control.addEventListener('click', async () => {
+  navigateTo('search');
+  input.value = control.dataset.series;
+  $('#lookup').requestSubmit();
+}));
 
 const archive = fetch(new URL('data.json', document.baseURI))
   .then(response => {
@@ -19,10 +41,19 @@ const archive = fetch(new URL('data.json', document.baseURI))
   .then(data => { cards = data.cards; return true; })
   .catch(() => false);
 
-archive.then(ready => {
+async function openRoute() {
   const code = location.hash.slice(1);
-  if (ready && /^\d{1,3}$/.test(code)) openCase(code);
-});
+  if (/^\d{1,3}$/.test(code)) {
+    const ready = await archive;
+    if (location.hash.slice(1) !== code) return;
+    if (ready) openCase(code);
+    else error.textContent = 'Не удалось загрузить архив.';
+    return;
+  }
+  showTab(['collection', 'guide'].includes(code) ? code : 'search');
+}
+window.addEventListener('hashchange', openRoute);
+openRoute();
 
 $('#lookup').addEventListener('submit', async event => {
   event.preventDefault();
@@ -37,7 +68,7 @@ $('#lookup').addEventListener('submit', async event => {
   else error.textContent = 'Не удалось загрузить архив. Обновите страницу и попробуйте ещё раз.';
 });
 input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,3);error.textContent=''});
-$('#changeFile').addEventListener('click',()=>{showTab('search');input.focus()});
+$('#changeFile').addEventListener('click',()=>{navigateTo('search');input.focus()});
 $('#reveal').addEventListener('click',()=>{$('#answerStage').classList.remove('locked');$('.sealed').textContent='рассекречено'});
 
 function openCase(raw){const code=String(raw).replace(/\D/g,'').padStart(3,'0'),card=cards[code];if(!card){showTab('search');error.textContent='Дело с таким номером не найдено.';return}const type=TYPES[card.type];error.textContent='';document.querySelectorAll('.panel').forEach(panel=>panel.classList.remove('active'));document.querySelectorAll('.tab').forEach(tab=>tab.classList.remove('active'));caseFile.classList.remove('hidden');$('#changeFile').classList.remove('hidden');$('#caseType').textContent=type.label;$('#caseNumber').textContent=`//file ${code}`;$('#difficulty').textContent=`Сложность ${'✦'.repeat(card.difficulty)}${'◇'.repeat(5-card.difficulty)}`;$('#instructionTitle').textContent=type.title;$('#instructionBody').innerHTML=type.body;$('#hint').textContent=type.hint;$('#answerStage').classList.add('locked');$('.sealed').textContent='запечатано';render(card);history.replaceState(null,'',`#${code}`);scrollTo({top:0,behavior:'smooth'})}
